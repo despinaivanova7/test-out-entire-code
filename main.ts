@@ -6,6 +6,13 @@ pins.servoWritePin(AnalogPin.P9, 178)
 MFRC522.Init()
 let Watering_Can_ID = 0
 let Event_Count = 0
+basic.showLeds(`
+    . . . . .
+    . . . . .
+    . . . . .
+    . . # . .
+    . . . . .
+    `)
 basic.forever(function () {
     Watering_Can_ID = MFRC522.getID()
     serial.writeLine("" + (Watering_Can_ID))
