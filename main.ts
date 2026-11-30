@@ -6,18 +6,10 @@ pins.servoWritePin(AnalogPin.P9, 178)
 MFRC522.Init()
 let Watering_Can_ID = 0
 let Event_Count = 0
-basic.showLeds(`
-    . . . . .
-    . . . . .
-    . . . . .
-    . . # . .
-    . . . . .
-    `)
-basic.forever(function () {
-    Watering_Can_ID = MFRC522.getID()
-    serial.writeLine("" + (Watering_Can_ID))
-    basic.pause(1000)
-})
+let humidity_limit = 50
+LED_Strip.clear()
+LED_Strip.show()
+pins.setPull(DigitalPin.P13, PinPullMode.PullUp)
 basic.forever(function () {
     LED_Light_Meter.showBarGraph(input.lightLevel(), 255)
     serial.writeLine("" + (input.lightLevel()))
@@ -40,4 +32,9 @@ basic.forever(function () {
     }
     LED_Strip.show()
     Event_Count = 0
+})
+basic.forever(function () {
+    Watering_Can_ID = MFRC522.getID()
+    serial.writeLine("" + (Watering_Can_ID))
+    basic.pause(1000)
 })
