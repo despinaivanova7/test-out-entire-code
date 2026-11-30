@@ -1,14 +1,8 @@
 let Humidity = 0
-let LED_Strip = neopixel.create(DigitalPin.P8, 10, NeoPixelMode.RGB)
-LED_Strip.setBrightness(30)
-pins.setPull(DigitalPin.P2, PinPullMode.PullUp)
-pins.setPull(DigitalPin.P12, PinPullMode.PullDown)
-let humidity_limit = 300
-LED_Strip.clear()
-LED_Strip.show()
-MFRC522.Init()
-let Watering_Can_ID = 0
 basic.forever(function () {
+    let Watering_Can_ID = 0
+    let humidity_limit = 0
+    let LED_Strip: neopixel.Strip = null
     serial.writeValue("humidity", Humidity)
     if (pins.digitalReadPin(DigitalPin.P2) == 0) {
         LED_Strip.setPixelColor(1, neopixel.colors(NeoPixelColors.Green))
@@ -31,6 +25,12 @@ basic.forever(function () {
     }
     LED_Strip.show()
     basic.pause(1000)
+})
+basic.forever(function () {
+	
+})
+basic.forever(function () {
+	
 })
 basic.forever(function () {
 	
