@@ -8,12 +8,15 @@ LED_Strip.setBrightness(50)
 LED_Strip.setPixelColor(1, neopixel.colors(NeoPixelColors.Black))
 LED_Strip.setPixelColor(2, neopixel.colors(NeoPixelColors.Black))
 LED_Strip.setPixelColor(3, neopixel.colors(NeoPixelColors.Black))
+LED_Strip.setPixelColor(6, neopixel.colors(NeoPixelColors.Black))
 LED_Strip.setPixelColor(7, neopixel.colors(NeoPixelColors.Black))
 LED_Strip.setPixelColor(8, neopixel.colors(NeoPixelColors.Black))
 let LED_Light_Meter = neopixel.create(DigitalPin.P1, 5, NeoPixelMode.RGB)
 LED_Light_Meter.setBrightness(50)
+pins.servoWritePin(AnalogPin.P9, 178)
 let lightlimit = 375
 pins.setPull(DigitalPin.P3, PinPullMode.PullUp)
+pins.setPull(DigitalPin.P1, PinPullMode.PullUp)
 pins.setPull(DigitalPin.P9, PinPullMode.PullDown)
 led.enable(false)
 LED_Strip.clear()
@@ -41,15 +44,22 @@ basic.forever(function () {
     if (pins.digitalReadPin(DigitalPin.P3) == 0) {
         LED_Strip.setPixelColor(3, neopixel.colors(NeoPixelColors.Green))
     }
+    // Seeds (magnetic sensor)
+    if (pins.digitalReadPin(DigitalPin.P1) == 0) {
+        LED_Strip.setPixelColor(6, neopixel.colors(NeoPixelColors.Green))
+        pins.servoWritePin(AnalogPin.P9, 178)
+    }
     sunvalue = pins.analogReadPin(AnalogPin.P0)
     serial.writeValue("Sunlight", sunvalue)
     if (sunvalue <= lightlimit) {
         LED_Strip.setPixelColor(7, neopixel.colors(NeoPixelColors.Green))
+        pins.servoWritePin(AnalogPin.P9, 120)
     }
     serial.writeValue("P9", pins.digitalReadPin(DigitalPin.P9))
     // Seeds (magnetic sensor)
-    if (pins.digitalReadPin(DigitalPin.P9) == 0) {
+    if (pins.digitalReadPin(DigitalPin.P9) == 1) {
         LED_Strip.setPixelColor(8, neopixel.colors(NeoPixelColors.Green))
+        pins.servoWritePin(AnalogPin.P9, 60)
     }
     LED_Strip.show()
     basic.pause(1000)
