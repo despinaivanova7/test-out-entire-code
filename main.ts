@@ -1,4 +1,5 @@
 let sunvalue = 0
+let Servo_Count = 0
 let Humidity = 0
 let LED_Strip = neopixel.create(DigitalPin.P8, 10, NeoPixelMode.RGB)
 pins.setPull(DigitalPin.P2, PinPullMode.PullUp)
@@ -44,22 +45,32 @@ basic.forever(function () {
     if (pins.digitalReadPin(DigitalPin.P3) == 0) {
         LED_Strip.setPixelColor(3, neopixel.colors(NeoPixelColors.Green))
     }
-    // Seeds (magnetic sensor)
+    Servo_Count = 0
+    // Watering (magnetic sensor)
     if (pins.digitalReadPin(DigitalPin.P1) == 0) {
         LED_Strip.setPixelColor(6, neopixel.colors(NeoPixelColors.Green))
-        pins.servoWritePin(AnalogPin.P9, 178)
+        Servo_Count += 1
     }
     sunvalue = pins.analogReadPin(AnalogPin.P0)
     serial.writeValue("Sunlight", sunvalue)
     if (sunvalue <= lightlimit) {
         LED_Strip.setPixelColor(7, neopixel.colors(NeoPixelColors.Green))
-        pins.servoWritePin(AnalogPin.P9, 120)
+        Servo_Count += 1
     }
     serial.writeValue("P9", pins.digitalReadPin(DigitalPin.P9))
-    // Seeds (magnetic sensor)
+    // Slugs (magnetic sensor)
     if (pins.digitalReadPin(DigitalPin.P9) == 1) {
         LED_Strip.setPixelColor(8, neopixel.colors(NeoPixelColors.Green))
+        Servo_Count += 1
+    }
+    if (Servo_Count == 0) {
+        pins.servoWritePin(AnalogPin.P9, 178)
+    } else if (Servo_Count == 1) {
+        pins.servoWritePin(AnalogPin.P9, 120)
+    } else if (Servo_Count == 2) {
         pins.servoWritePin(AnalogPin.P9, 60)
+    } else {
+        pins.servoWritePin(AnalogPin.P9, 0)
     }
     LED_Strip.show()
     basic.pause(1000)
