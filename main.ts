@@ -70,9 +70,9 @@ basic.forever(function () {
     if (Servo_Count == 0) {
         pins.servoWritePin(AnalogPin.P6, 178)
     } else if (Servo_Count == 1) {
-        pins.servoWritePin(AnalogPin.P6, 120)
+        pins.servoWritePin(AnalogPin.P6, 130)
     } else if (Servo_Count == 2) {
-        pins.servoWritePin(AnalogPin.P6, 60)
+        pins.servoWritePin(AnalogPin.P6, 110)
     } else {
         pins.servoWritePin(AnalogPin.P6, 0)
     }
